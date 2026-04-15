@@ -1,1 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirection...</title>
 
+  <script>
+    function redirect() {
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      if (/android/i.test(ua)) {
+        window.location.href = "https://play.google.com/store/apps/details?id=com.vialis.vialistv";
+      } 
+      else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        window.location.href = "https://apps.apple.com/fr/app/vialistv/id6755436378";
+      } 
+      else {
+        window.location.href = "https://play.google.com/store/apps/details?id=com.vialis.vialistv";
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    a {
+      display: block;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body onload="redirect()">
+  <h2>Redirection en cours...</h2>
+
+  <p>Si rien ne se passe :</p>
+  <a href="https://play.google.com/store/apps/details?id=com.vialis.vialistv">👉 Android</a>
+  <a href="https://apps.apple.com/fr/app/vialistv/id6755436378">👉 iPhone</a>
+</body>
+</html>
